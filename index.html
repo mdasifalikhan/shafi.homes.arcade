@@ -1,101 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shafi Homes Arcade</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="https://unpkg.com/three@0.157.0/build/three.min.js"></script>
-  <script defer src="https://unpkg.com/three@0.157.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script defer src="script.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shafi Homes Arcade — Residential Building</title>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="navbar">
-    <div class="logo">🏠 Shafi Homes Arcade</div>
+  <header>
+    <h1>Shafi Homes Arcade</h1>
+    <p>Residential Building — Mehdipatnam, Hyderabad</p>
     <nav>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#apartments">Apartments</a></li>
-        <li><a href="#amenities">Amenities</a></li>
-        <li><a href="#location">Location</a></li>
-        <li><a href="#book">Book Visit</a></li>
-      </ul>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Experience Modern Living at Shafi Homes Arcade</h1>
-      <p>Elegant. Peaceful. Designed for comfort and connection.</p>
-      <a href="#book" class="btn">Book a Visit</a>
-    </div>
-    <div class="hero-3d">
-      <canvas id="buildingCanvas"></canvas>
-    </div>
+  <section id="hero">
+    <h2>Welcome Home</h2>
+    <p>Premium living spaces designed for comfort and a modern lifestyle.</p>
+    <a class="button" href="https://wa.me/919247138786" target="_blank">Chat on WhatsApp</a>
   </section>
 
-  <section id="about" class="section about">
-    <h2>About Shafi Homes Arcade</h2>
-    <p>
-      Shafi Homes Arcade is a premium residential complex offering beautifully designed apartments
-      and world-class amenities. Built with quality, comfort, and style, it’s the perfect place to
-      call home.
-    </p>
+  <section id="about">
+    <h3>About Us</h3>
+    <p>Shafi Homes Arcade offers thoughtfully-designed apartments with modern amenities and a secure, community-oriented environment located in the heart of Mehdipatnam, Hyderabad.</p>
   </section>
 
-  <section id="apartments" class="section apartments">
-    <h2>Our Apartments</h2>
-    <div class="grid">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Apartment A" />
-        <h3>1 BHK Apartment</h3>
-        <p>Compact yet luxurious living with modern interiors and ample light.</p>
+  <section id="map">
+    <h3>Visit Us</h3>
+    <p>12-2-822/7/6, Penthouse, Shafi Homes Arcade, Ayodhya Nagar Colony, Mehdipatnam, Hyderabad 500028</p>
+    <iframe height="400" loading="lazy" allowfullscreen
+      src="https://www.google.com/maps?q=12-2-822/7/6%20Shafi%20Homes%20Arcade%20Ayodhya%20Nagar%20Colony%20Mehdipatnam%20Hyderabad%20500028&output=embed">
+    </iframe>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h3>Contact Us</h3>
+    <p>We’d love to hear from you! Fill out the form below and we’ll get in touch soon.</p>
+
+    <form id="contact-form" class="contact-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
       </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Apartment B" />
-        <h3>2 BHK Apartment</h3>
-        <p>Spacious design ideal for families with contemporary layouts and views.</p>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
       </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Apartment C" />
-        <h3>Penthouse Suite</h3>
-        <p>Luxury redefined — panoramic terrace, high-end finishes, and skyline views.</p>
+
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
       </div>
-    </div>
-  </section>
 
-  <section id="amenities" class="section amenities">
-    <h2>Modern Amenities</h2>
-    <ul class="amenity-list">
-      <li>🏋️‍♂️ Gym & Fitness Center</li>
-      <li>🌳 Rooftop Garden</li>
-      <li>🚗 Secure Parking</li>
-      <li>🏊 Swimming Pool</li>
-      <li>🧒 Kids’ Play Area</li>
-    </ul>
-  </section>
-
-  <section id="location" class="section location">
-    <h2>Prime Location</h2>
-    <p>Located in the heart of the city, close to schools, hospitals, and shopping hubs.</p>
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!..."
-      width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-  </section>
-
-  <section id="book" class="section book">
-    <h2>Book an Appointment</h2>
-    <form id="bookingForm">
-      <input type="text" id="name" placeholder="Full Name" required />
-      <input type="email" id="email" placeholder="Email" required />
-      <input type="date" id="date" required />
-      <button type="submit" class="btn">Submit</button>
-      <p id="responseMsg"></p>
+      <button type="submit" class="button">Send Message</button>
+      <p id="form-status" class="form-status"></p>
     </form>
+
+    <div class="contact-info">
+      <p>📞 <strong>Phone:</strong> <a href="tel:+919247138786">+91 92471 38786</a></p>
+      <p>💬 <strong>WhatsApp:</strong> <a href="https://wa.me/919247138786" target="_blank">Chat Now</a></p>
+      <p>✉️ <strong>Email:</strong> <a href="mailto:asifalikhan@lawyer.com">asifalikhan@lawyer.com</a></p>
+      <p>🏠 <strong>Address:</strong> 12-2-822/7/6, Penthouse, Shafi Homes Arcade, Ayodhya Nagar Colony, Mehdipatnam, Hyderabad 500028</p>
+    </div>
   </section>
 
   <footer>
-    <p>© 2025 Shafi Homes Arcade. All rights reserved.</p>
+    <p>© Shafi Homes Arcade — Designed for modern living</p>
   </footer>
+
+  <script src="assets/script.js"></script>
 </body>
 </html>
